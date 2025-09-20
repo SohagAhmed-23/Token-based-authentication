@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>URL Shortener</title>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <h1 class="text-3xl font-bold underline text-center mt-10">
+      URL Shortener Service
+    </h1>
+
+    <!-- URL Form -->
+    <form action="/api/v1/url/create" method="POST" class="flex justify-center pt-20 gap-2">
+      <input
+        type="text"
+        name="originalUrl"
+        placeholder="Enter a URL"
+        class="py-2 border px-4 w-96 rounded-lg focus:outline-none focus:ring focus:ring-green-400"
+        required
+      />
+      <button
+        type="submit"
+        class="py-2 px-4 bg-green-700 text-white rounded-lg hover:bg-green-800"
+      >
+        Generate
+      </button>
+    </form>
+
+    <!-- Newly Generated URL -->
+    <% if (newUrl) { %>
+      <div class="flex justify-center pt-6">
+        <p class="bg-green-100 text-green-800 px-4 py-2 rounded-lg">
+          Your short URL: 
+          <a href="<%= newUrl %>" target="_blank" class="underline"><%= newUrl %></a>
+        </p>
+      </div>
+    <% } %>
+
+    <!-- URL Table -->
+    <div class="flex justify-center pt-10">
+      <table
+        class="table-auto w-full max-w-[1200px] border-collapse border rounded border-gray-300 shadow"
+      >
+        <thead>
+          <tr class="bg-cyan-100">
+            <th class="px-4 py-2 text-center">Original URL</th>
+            <th class="px-4 py-2 text-center">Short URL</th>
+            <th class="px-4 py-2 text-center">Total Clicks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (urls.length === 0) { %>
+            <tr>
+              <td colspan="3" class="text-center py-4 text-gray-500">No URLs created yet</td>
+            </tr>
+          <% } %>
+          <% urls.forEach(item => { %>
+            <tr class="bg-gray-100 hover:bg-gray-200">
+              <td class="px-4 py-2 text-center">
+                <a href="<%= item.originalUrl %>" target="_blank" class="text-blue-600 underline">
+                  <%= item.originalUrl %>
+                </a>
+              </td>
+              <td class="px-4 py-2 text-center text-green-600">
+                <a href="http://localhost:8000/visit/<%= item.shortUrl %>" target="_blank">
+                  http://localhost:8000/visit/<%= item.shortUrl %>
+                </a>
+              </td>
+              <td class="px-4 py-2 text-center"><%= item.visitHistory.length %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
